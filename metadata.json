@@ -1,0 +1,6 @@
+{
+  "name": "You Are My 2027",
+  "description": "A romantic, mobile-first Happy New Year 2027 greeting website with floating lanterns, tap-to-burst fireworks, wish cards, promises, a champagne toast, polaroid moments, and a live countdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

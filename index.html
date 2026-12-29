@@ -1,0 +1,2708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b1f" />
+    <title>Happy New Year 2027, Preety — From Anurag</title>
+    <meta name="description" content="Preety ke liye Anurag ki taraf se ek special, fun-filled Happy New Year 2027 surprise — gift box, sky fireworks, mini-game, luck wheel, funny poll, polaroids, sky lanterns, letter aur live countdown." />
+    <meta property="og:title" content="Happy New Year 2027, Preety" />
+    <meta property="og:description" content="Preety, ek surprise hai — games, masti aur dher saari wishes ke saath!" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      /* =================================================================
+         THEME TOKENS & RESET
+         ================================================================= */
+      :root {
+        --indigo-deep: #070a1d;
+        --rose: #e11d74;
+        --rose-bright: #f43f8e;
+        --rose-soft: #f9b4d0;
+        --gold: #f5cc7d;
+        --gold-warm: #e69d45;
+        --mint: #5eead4;
+        --ivory: #faf5ec;
+        --muted: #cfd3ea;
+        --glass: rgba(14, 16, 40, 0.68);
+        --glass-strong: rgba(16, 15, 38, 0.86);
+        --line: rgba(245, 204, 125, 0.25);
+        --paper: #fbf6ec;
+        --paper-ink: #241b2c;
+        --paper-muted: #655970;
+        --font-hand: "Caveat", Georgia, cursive;
+        --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        height: 100%;
+        width: 100%;
+        background: var(--indigo-deep);
+        color: var(--ivory);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+        overflow: hidden;
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      button:focus-visible,
+      [tabindex="0"]:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* =================================================================
+         PROGRESSIVE SKY: MIDNIGHT INDIGO -> ROSE -> GOLDEN SUNRISE
+         ================================================================= */
+      .sky-stack {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .sky-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1000ms var(--ease);
+        will-change: opacity;
+      }
+
+      .sky-0 {
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 105%, rgba(225, 29, 116, 0.18), transparent 65%),
+          linear-gradient(180deg, #050817 0%, #0b102d 55%, #161840 100%);
+      }
+
+      .sky-1 {
+        background:
+          radial-gradient(ellipse 85% 55% at 50% 102%, rgba(245, 204, 125, 0.15), transparent 62%),
+          radial-gradient(ellipse 75% 45% at 25% 18%, rgba(225, 29, 116, 0.16), transparent 60%),
+          linear-gradient(180deg, #080b22 0%, #19153c 55%, #381a46 100%);
+      }
+
+      .sky-2 {
+        background:
+          radial-gradient(ellipse 90% 50% at 50% 108%, rgba(225, 29, 116, 0.28), transparent 66%),
+          linear-gradient(180deg, #0d1030 0%, #261a47 48%, #5e2252 84%, #8d365c 100%);
+      }
+
+      .sky-3 {
+        background:
+          radial-gradient(ellipse 95% 55% at 50% 105%, rgba(230, 157, 69, 0.34), transparent 62%),
+          linear-gradient(180deg, #13163b 0%, #391d4a 44%, #8a2e5a 78%, #cc6d58 100%);
+      }
+
+      .sky-4 {
+        background:
+          radial-gradient(ellipse 100% 58% at 50% 104%, rgba(255, 211, 128, 0.5), transparent 60%),
+          linear-gradient(180deg, #191a42 0%, #522450 38%, #ad4160 70%, #e68d53 92%, #f9ca7b 100%);
+      }
+
+      .sky-5 {
+        background:
+          radial-gradient(ellipse 110% 62% at 50% 102%, rgba(255, 224, 145, 0.62), transparent 58%),
+          radial-gradient(ellipse 65% 40% at 50% 92%, rgba(255, 244, 198, 0.42), transparent 65%),
+          linear-gradient(180deg, #191c45 0%, #5a2753 34%, #bd4b61 65%, #ee9856 88%, #ffd88a 100%);
+      }
+
+      .sky-bg.is-on {
+        opacity: 1;
+      }
+
+      .sun-glow {
+        position: absolute;
+        left: 50%;
+        bottom: -18vh;
+        width: min(110vw, 760px);
+        height: min(65vw, 440px);
+        transform: translate3d(-50%, 34%, 0) scale(0.8);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 238, 178, 0.55) 0%, rgba(242, 162, 86, 0.24) 45%, transparent 72%);
+        opacity: 0;
+        transition: transform 1300ms var(--ease), opacity 1300ms var(--ease);
+        will-change: transform, opacity;
+      }
+
+      body[data-scene="7"] .sun-glow { opacity: 0.45; transform: translate3d(-50%, 22%, 0) scale(0.95); }
+      body[data-scene="8"] .sun-glow { opacity: 0.7; transform: translate3d(-50%, 10%, 0) scale(1.05); }
+      body[data-scene="9"] .sun-glow { opacity: 0.94; transform: translate3d(-50%, 0%, 0) scale(1.18); }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(1.3px 1.3px at 9% 14%, rgba(255, 250, 235, 0.92), transparent),
+          radial-gradient(1px 1px at 24% 8%, rgba(245, 204, 125, 0.85), transparent),
+          radial-gradient(1.4px 1.4px at 41% 19%, rgba(255, 255, 255, 0.9), transparent),
+          radial-gradient(1.1px 1.1px at 59% 11%, rgba(249, 180, 208, 0.85), transparent),
+          radial-gradient(1.5px 1.5px at 78% 16%, rgba(255, 248, 224, 0.92), transparent),
+          radial-gradient(1px 1px at 91% 9%, rgba(255, 255, 255, 0.78), transparent),
+          radial-gradient(1.2px 1.2px at 14% 38%, rgba(255, 255, 255, 0.72), transparent),
+          radial-gradient(1px 1px at 31% 46%, rgba(245, 204, 125, 0.68), transparent),
+          radial-gradient(1.3px 1.3px at 67% 36%, rgba(255, 255, 255, 0.74), transparent),
+          radial-gradient(1px 1px at 86% 42%, rgba(249, 180, 208, 0.65), transparent),
+          radial-gradient(1.1px 1.1px at 21% 66%, rgba(255, 250, 235, 0.6), transparent),
+          radial-gradient(1px 1px at 74% 62%, rgba(245, 204, 125, 0.6), transparent),
+          radial-gradient(1.2px 1.2px at 48% 54%, rgba(255, 255, 255, 0.52), transparent),
+          radial-gradient(1.1px 1.1px at 89% 71%, rgba(255, 250, 235, 0.55), transparent);
+        animation: twinkle 6s ease-in-out infinite alternate;
+        transition: opacity 900ms var(--ease);
+      }
+
+      body[data-scene="8"] .stars { opacity: 0.45; }
+      body[data-scene="9"] .stars { opacity: 0.34; }
+
+      @keyframes twinkle {
+        from { opacity: 0.52; }
+        to { opacity: 0.96; }
+      }
+
+      #fx-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .light-burst {
+        position: fixed;
+        inset: 0;
+        z-index: 12;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 243, 201, 0.95) 0%, rgba(245, 180, 120, 0.55) 35%, rgba(225, 29, 116, 0.2) 65%, transparent 85%);
+        opacity: 0;
+        transform: scale(0.4);
+      }
+
+      .light-burst.is-firing {
+        animation: burstFlash 900ms var(--ease) both;
+      }
+
+      @keyframes burstFlash {
+        0% { opacity: 0; transform: scale(0.35); }
+        32% { opacity: 0.92; transform: scale(1.25); }
+        100% { opacity: 0; transform: scale(2.1); }
+      }
+
+      /* =================================================================
+         APP SHELL & COMPACT TOP BAR
+         ================================================================= */
+      .app {
+        position: relative;
+        z-index: 3;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding:
+          max(12px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(16px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+      }
+
+      .topbar {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 8px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .icon-btn:hover {
+        color: var(--ivory);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .icon-btn.is-hidden {
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .music-btn.is-playing {
+        color: var(--gold);
+        background: rgba(245, 204, 125, 0.14);
+      }
+
+      .progress-center {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .progress-track {
+        flex: 1;
+        max-width: 150px;
+        height: 3px;
+        border-radius: 3px;
+        background: rgba(250, 245, 236, 0.18);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--rose-bright), var(--gold));
+        transform-origin: left center;
+        transform: scaleX(0.1);
+        transition: transform 500ms var(--ease);
+      }
+
+      .step-counter {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .music-toast {
+        position: fixed;
+        top: max(62px, calc(env(safe-area-inset-top) + 52px));
+        left: 50%;
+        transform: translate3d(-50%, -8px, 0);
+        z-index: 25;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--glass-strong);
+        border: 1px solid var(--line);
+        color: var(--ivory);
+        font-size: 0.8125rem;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+      }
+
+      .music-toast.is-shown {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      /* =================================================================
+         SCENES
+         ================================================================= */
+      .stage {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 4px 12px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+      }
+
+      .scene.is-active {
+        display: flex;
+      }
+
+      .scene.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .scene-title {
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: clamp(2.15rem, 8.2vw, 3.45rem);
+        line-height: 1.06;
+        color: var(--ivory);
+        text-shadow: 0 2px 18px rgba(7, 10, 29, 0.55);
+        margin-bottom: 6px;
+        text-wrap: balance;
+      }
+
+      .scene-sub {
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 38ch;
+        margin-bottom: 14px;
+        text-shadow: 0 1px 10px rgba(7, 10, 29, 0.45);
+      }
+
+      .cta-row {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        min-height: 48px;
+        min-width: 148px;
+        padding: 0 26px;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(225, 29, 116, 0.42);
+        transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .btn-primary:hover {
+        background: var(--rose-bright);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.96);
+      }
+
+      .btn-ghost {
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: rgba(14, 16, 40, 0.55);
+        border: 1px solid var(--line);
+        color: var(--gold);
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .btn-ghost:hover {
+        background: rgba(245, 204, 125, 0.14);
+        color: var(--ivory);
+      }
+
+      /* =================================================================
+         SCENE 1: GIFT BOX
+         ================================================================= */
+      .gift-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 12px 0 8px;
+      }
+
+      .gift-halo {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(245, 204, 125, 0.36) 0%, rgba(225, 29, 116, 0.22) 45%, transparent 72%);
+        pointer-events: none;
+        animation: haloPulse 3.6s ease-in-out infinite alternate;
+      }
+
+      @keyframes haloPulse {
+        from { transform: scale(0.92); opacity: 0.72; }
+        to { transform: scale(1.1); opacity: 1; }
+      }
+
+      .gift-btn {
+        position: relative;
+        width: 176px;
+        height: 176px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 12px;
+        transition: transform 240ms var(--ease);
+      }
+
+      .gift-btn:hover { transform: translate3d(0, -4px, 0) scale(1.03); }
+      .gift-btn:active { transform: scale(0.95); }
+
+      .gift-box {
+        position: relative;
+        width: 136px;
+        height: 108px;
+        animation: giftFloat 3.4s ease-in-out infinite;
+      }
+
+      @keyframes giftFloat {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -8px, 0); }
+      }
+
+      .gift-base {
+        position: absolute;
+        bottom: 0;
+        left: 6px;
+        right: 6px;
+        height: 82px;
+        border-radius: 8px 8px 12px 12px;
+        background: linear-gradient(155deg, #c21863 0%, #8c124f 58%, #5b0d38 100%);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 220, 235, 0.25);
+        overflow: hidden;
+      }
+
+      .gift-base::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 24px;
+        margin-left: -12px;
+        background: linear-gradient(90deg, #d79c3f, #fae1a0 48%, #d79c3f);
+      }
+
+      .gift-lid {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        right: 0;
+        height: 30px;
+        border-radius: 8px;
+        background: linear-gradient(160deg, #ec287f 0%, #aa1559 75%);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+        transform-origin: left bottom;
+        transition: transform 620ms var(--ease), opacity 620ms var(--ease);
+        z-index: 2;
+      }
+
+      .gift-lid::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 26px;
+        margin-left: -13px;
+        background: linear-gradient(90deg, #d79c3f, #ffe8a8 50%, #d79c3f);
+      }
+
+      .gift-bow {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 72px;
+        height: 28px;
+      }
+
+      .gift-bow::before,
+      .gift-bow::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 34px;
+        height: 26px;
+        border: 7px solid #f5cc7d;
+        border-radius: 50% 50% 0 50%;
+      }
+
+      .gift-bow::before { left: 2px; transform: rotate(-16deg); }
+      .gift-bow::after { right: 2px; border-radius: 50% 50% 50% 0; transform: rotate(16deg); }
+
+      .gift-btn.is-opening .gift-box { animation: none; }
+      .gift-btn.is-opening .gift-lid {
+        transform: translate3d(-24px, -54px, 0) rotate(-38deg);
+        opacity: 0;
+      }
+
+      .gift-from {
+        font-family: var(--font-hand);
+        font-size: 1.48rem;
+        color: var(--rose-soft);
+        margin-top: 2px;
+      }
+
+      .gift-hint {
+        font-size: 0.875rem;
+        color: var(--gold);
+        margin-top: 6px;
+      }
+
+      /* =================================================================
+         SCENE 2: FIREWORKS TEXT
+         ================================================================= */
+      .scene-sky-text {
+        justify-content: space-between;
+        padding-top: 12px;
+        padding-bottom: 18px;
+      }
+
+      .sky-text-fallback {
+        margin: auto 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sky-text-main {
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: clamp(2.8rem, 12vw, 5.2rem);
+        line-height: 1.02;
+        color: var(--gold);
+        text-shadow: 0 0 28px rgba(245, 204, 125, 0.55), 0 0 54px rgba(225, 29, 116, 0.35);
+      }
+
+      .sky-text-caption {
+        font-size: 0.9375rem;
+        color: var(--muted);
+        min-height: 22px;
+        text-shadow: 0 1px 10px rgba(7, 10, 29, 0.65);
+      }
+
+      .scene-sky-text.is-canvas-mode .sky-text-main {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* =================================================================
+         SCENE 3: DOSTI KE TAARE (HEART CONSTELLATION)
+         ================================================================= */
+      .constellation-box {
+        position: relative;
+        width: 100%;
+        max-width: 320px;
+        aspect-ratio: 1 / 0.86;
+        margin: 0 auto 10px;
+        flex-shrink: 0;
+      }
+
+      .constellation-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .heart-line {
+        fill: none;
+        stroke: url(#heartStroke);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        transition: stroke-dashoffset 900ms var(--ease);
+      }
+
+      .heart-line.is-drawn { stroke-dashoffset: 0; }
+      .heart-aura { fill: rgba(225, 29, 116, 0.14); opacity: 0; transition: opacity 800ms var(--ease); }
+      .heart-aura.is-shown { opacity: 1; }
+
+      .star-node {
+        position: absolute;
+        width: 52px;
+        height: 52px;
+        margin-left: -26px;
+        margin-top: -26px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .star-core {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 0%, #f5cc7d 52%, rgba(245, 204, 125, 0) 74%);
+        box-shadow: 0 0 18px rgba(245, 204, 125, 0.72);
+        transition: transform 240ms var(--ease), box-shadow 240ms var(--ease);
+        animation: starBreath 2.6s ease-in-out infinite alternate;
+      }
+
+      .star-node.is-lit .star-core {
+        transform: scale(1.38);
+        background: radial-gradient(circle, #fff 0%, #ffd58a 42%, #e11d74 80%, transparent 100%);
+        box-shadow: 0 0 24px rgba(245, 204, 125, 0.95), 0 0 38px rgba(225, 29, 116, 0.65);
+        animation: none;
+      }
+
+      .star-tag {
+        position: absolute;
+        top: 38px;
+        font-size: 0.72rem;
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+      }
+
+      @keyframes starBreath {
+        from { transform: scale(0.88); opacity: 0.78; }
+        to { transform: scale(1.12); opacity: 1; }
+      }
+
+      .info-card {
+        width: 100%;
+        max-width: 420px;
+        min-height: 76px;
+        padding: 12px 18px;
+        border-radius: 16px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+
+      .info-kicker {
+        font-size: 0.78rem;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .info-text {
+        font-size: 0.95rem;
+        color: var(--ivory);
+        line-height: 1.45;
+      }
+
+      /* =================================================================
+         SCENE 4: MINI-GAME (2027 STAR & HEART CATCHER)
+         ================================================================= */
+      .game-hud {
+        width: 100%;
+        max-width: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .game-hud span strong {
+        color: var(--gold);
+      }
+
+      .game-arena {
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        height: 290px;
+        border-radius: 20px;
+        background: rgba(8, 11, 32, 0.72);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        flex-shrink: 0;
+        touch-action: manipulation;
+      }
+
+      .game-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+        background: rgba(8, 11, 32, 0.8);
+        z-index: 4;
+      }
+
+      .game-overlay.is-hidden {
+        display: none;
+      }
+
+      .game-rank {
+        font-family: var(--font-hand);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1.1;
+      }
+
+      .game-msg {
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 28ch;
+      }
+
+      .game-item {
+        position: absolute;
+        bottom: -58px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.65rem;
+        background: radial-gradient(circle, rgba(245, 204, 125, 0.28) 0%, rgba(225, 29, 116, 0.14) 65%, transparent 100%);
+        animation: riseTarget var(--rise-dur, 3.2s) linear forwards;
+        will-change: transform, opacity;
+        user-select: none;
+      }
+
+      @keyframes riseTarget {
+        0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.95; }
+        85% { opacity: 1; }
+        100% { transform: translate3d(var(--sway, 16px), -360px, 0) scale(1.06); opacity: 0.2; }
+      }
+
+      .game-pop {
+        position: absolute;
+        pointer-events: none;
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: var(--gold);
+        z-index: 5;
+        animation: floatPop 650ms var(--ease) forwards;
+      }
+
+      @keyframes floatPop {
+        0% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(0.9); }
+        100% { opacity: 0; transform: translate3d(-50%, -36px, 0) scale(1.25); }
+      }
+
+      /* =================================================================
+         SCENE 5: SPIN THE 2027 LUCK WHEEL
+         ================================================================= */
+      .wheel-wrap {
+        position: relative;
+        width: 268px;
+        height: 268px;
+        margin: 6px auto 14px;
+        flex-shrink: 0;
+      }
+
+      .wheel-pointer {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 13px solid transparent;
+        border-right: 13px solid transparent;
+        border-top: 22px solid var(--gold);
+        z-index: 4;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      }
+
+      .wheel-rotator {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        box-shadow: 0 18px 44px rgba(7, 10, 29, 0.58), 0 0 0 4px rgba(245, 204, 125, 0.55);
+        transition: transform 3.8s cubic-bezier(0.12, 0.85, 0.16, 1);
+        will-change: transform;
+      }
+
+      .wheel-hub {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 48px;
+        height: 48px;
+        margin: -24px 0 0 -24px;
+        border-radius: 50%;
+        background: var(--indigo-deep);
+        border: 3px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--gold);
+        z-index: 3;
+      }
+
+      /* =================================================================
+         SCENE 6: FUNNY FRIENDSHIP POLL (DODGING "NO" BUTTON)
+         ================================================================= */
+      .poll-card {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        height: 256px;
+        border-radius: 22px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        padding: 20px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .poll-question {
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: clamp(1.7rem, 6.2vw, 2.2rem);
+        line-height: 1.15;
+        color: var(--ivory);
+        margin-bottom: 10px;
+      }
+
+      .poll-reply {
+        font-size: 0.92rem;
+        color: var(--gold);
+        min-height: 26px;
+        max-width: 30ch;
+      }
+
+      .poll-arena {
+        position: relative;
+        width: 100%;
+        flex: 1;
+        margin-top: 8px;
+      }
+
+      .poll-yes {
+        position: absolute;
+        left: 22%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.92rem;
+        white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(225, 29, 116, 0.42);
+      }
+
+      .poll-no {
+        position: absolute;
+        left: 74%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: rgba(250, 245, 236, 0.14);
+        border: 1px solid rgba(250, 245, 236, 0.34);
+        color: var(--ivory);
+        font-weight: 500;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        transition: left 200ms var(--ease), top 200ms var(--ease);
+      }
+
+      .poll-card.is-won .poll-arena {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .poll-win-badge {
+        display: none;
+        font-family: var(--font-hand);
+        font-size: 1.95rem;
+        font-weight: 700;
+        color: var(--rose-soft);
+      }
+
+      .poll-card.is-won .poll-yes,
+      .poll-card.is-won .poll-no {
+        display: none;
+      }
+
+      .poll-card.is-won .poll-win-badge {
+        display: block;
+        animation: floatPopIn 380ms var(--ease) both;
+      }
+
+      @keyframes floatPopIn {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      /* =================================================================
+         SCENE 7: YAADEIN (SWIPEABLE POLAROIDS)
+         ================================================================= */
+      .polaroid-deck {
+        position: relative;
+        width: 100%;
+        max-width: 292px;
+        height: 336px;
+        margin: 2px auto 8px;
+        touch-action: pan-y;
+        flex-shrink: 0;
+      }
+
+      .polaroid-card {
+        position: absolute;
+        inset: 0;
+        background: var(--paper);
+        color: var(--paper-ink);
+        padding: 12px 12px 16px;
+        border-radius: 6px;
+        box-shadow: 0 22px 48px rgba(7, 10, 29, 0.56);
+        display: flex;
+        flex-direction: column;
+        user-select: none;
+        cursor: grab;
+        transition: transform 380ms var(--ease), opacity 320ms var(--ease);
+        will-change: transform, opacity;
+      }
+
+      .polaroid-card.is-dragging { transition: none; cursor: grabbing; }
+
+      .polaroid-frame {
+        position: relative;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, #271a38 0%, #4b1d45 58%, #1d2642 100%);
+        border-radius: 2px;
+      }
+
+      .polaroid-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        position: relative;
+        z-index: 1;
+      }
+
+      .polaroid-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-family: var(--font-hand);
+        font-size: 1.4rem;
+      }
+
+      .polaroid-caption {
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: 1.45rem;
+        line-height: 1.15;
+        color: var(--paper-ink);
+        margin-top: 10px;
+      }
+
+      .polaroid-meta {
+        font-size: 0.78rem;
+        color: var(--paper-muted);
+        margin-top: 2px;
+      }
+
+      .deck-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .deck-arrow {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 50%;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        color: var(--ivory);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .deck-count {
+        font-size: 0.875rem;
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+        min-width: 40px;
+      }
+
+      /* =================================================================
+         SCENE 8: 2027 KI WISHES (5 SKY LANTERNS)
+         ================================================================= */
+      .lantern-sky-area {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        height: 256px;
+        margin: 0 auto 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .released-lantern {
+        position: absolute;
+        bottom: 24px;
+        width: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .released-lantern.is-flying {
+        animation: releaseUp 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      }
+
+      @keyframes releaseUp {
+        0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.92); }
+        14% { opacity: 1; transform: translate3d(0, -14px, 0) scale(1); }
+        65% { opacity: 0.92; transform: translate3d(var(--drift, 14px), -160px, 0) scale(0.76); }
+        100% { opacity: 0.24; transform: translate3d(calc(var(--drift, 14px) * -0.5), -240px, 0) scale(0.5); }
+      }
+
+      .lantern-lamp {
+        width: 42px;
+        height: 54px;
+        border-radius: 44% 44% 30% 30% / 38% 38% 22% 22%;
+        background: radial-gradient(circle at 50% 68%, #fff4c6 0%, #f5b651 44%, #cf5c2c 88%, #8f2d22 100%);
+        box-shadow: 0 0 22px rgba(245, 182, 81, 0.58);
+        position: relative;
+      }
+
+      .lantern-lamp::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 26%;
+        right: 26%;
+        height: 3px;
+        border-radius: 2px;
+        background: #5b2214;
+      }
+
+      .lantern-label {
+        font-family: var(--font-hand);
+        font-size: 1.15rem;
+        color: #fff2cc;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+      }
+
+      .active-lantern-btn {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+      }
+
+      .active-lantern-btn .lantern-lamp {
+        width: 66px;
+        height: 82px;
+        box-shadow: 0 0 32px rgba(255, 206, 112, 0.72);
+      }
+
+      .active-lantern-btn.is-done { opacity: 0; pointer-events: none; }
+
+      .wish-ribbon-name {
+        font-family: var(--font-hand);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1.1;
+      }
+
+      .wish-dots {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* =================================================================
+         SCENE 9: SEALED ENVELOPE -> TYPED LETTER
+         ================================================================= */
+      .envelope-wrap {
+        width: 100%;
+        max-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 8px 0 4px;
+      }
+
+      .envelope-btn {
+        position: relative;
+        width: 264px;
+        height: 174px;
+        perspective: 800px;
+      }
+
+      .envelope-body {
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: linear-gradient(160deg, #faf0e0 0%, #ead7bd 100%);
+        box-shadow: 0 22px 46px rgba(7, 10, 29, 0.52);
+        overflow: hidden;
+      }
+
+      .envelope-body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(33deg, rgba(190, 154, 118, 0.28) 49.5%, transparent 50%),
+          linear-gradient(-33deg, rgba(190, 154, 118, 0.28) 49.5%, transparent 50%);
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 102px;
+        background: linear-gradient(180deg, #f3e4cd 0%, #e4cca8 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 96%);
+        transform-origin: top center;
+        transition: transform 580ms var(--ease);
+        z-index: 3;
+      }
+
+      .wax-seal {
+        position: absolute;
+        top: 72px;
+        left: 50%;
+        width: 52px;
+        height: 52px;
+        margin-left: -26px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #f43f8e 0%, #c81766 65%, #840e43 100%);
+        border: 2px solid rgba(245, 204, 125, 0.72);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-hand);
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #ffe8ad;
+        z-index: 4;
+        transition: transform 320ms var(--ease), opacity 320ms var(--ease);
+      }
+
+      .envelope-wrap.is-opened { display: none; }
+
+      .letter-sheet {
+        display: none;
+        width: 100%;
+        max-width: 470px;
+        padding: 24px 22px;
+        border-radius: 14px;
+        background: var(--paper);
+        color: var(--paper-ink);
+        text-align: left;
+        box-shadow: 0 24px 56px rgba(7, 10, 29, 0.48);
+        border: 1px solid rgba(212, 154, 58, 0.32);
+      }
+
+      .letter-sheet.is-visible {
+        display: block;
+        animation: letterSlide 540ms var(--ease) both;
+      }
+
+      @keyframes letterSlide {
+        from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.96); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      .letter-text {
+        font-size: 1rem;
+        line-height: 1.68;
+        color: var(--paper-ink);
+        min-height: 120px;
+      }
+
+      .caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.05em;
+        background: var(--rose);
+        vertical-align: -2px;
+        margin-left: 2px;
+        animation: blink 0.8s step-end infinite;
+      }
+
+      .caret.is-hidden { display: none; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .letter-sign {
+        font-family: var(--font-hand);
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: var(--rose);
+        margin-top: 12px;
+        opacity: 0;
+        transition: opacity 420ms var(--ease);
+      }
+
+      .letter-sign.is-shown { opacity: 1; }
+
+      /* =================================================================
+         SCENE 10: GRAND FINALE
+         ================================================================= */
+      .finale-badge {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 5px;
+        margin-bottom: 8px;
+        box-shadow: 0 12px 34px rgba(225, 29, 116, 0.34), 0 0 0 2px rgba(245, 204, 125, 0.65);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .finale-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 50%;
+      }
+
+      .finale-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 18px 16px;
+        border-radius: 18px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        margin-top: 6px;
+      }
+
+      .countdown-label { font-size: 0.84rem; color: var(--gold); margin-bottom: 10px; }
+
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .cd-cell { display: flex; flex-direction: column; align-items: center; }
+
+      .cd-val {
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: clamp(2rem, 8.2vw, 2.85rem);
+        line-height: 1;
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cd-unit { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+      .midnight-view { display: none; flex-direction: column; align-items: center; gap: 4px; }
+      .midnight-title { font-family: var(--font-hand); font-size: clamp(2.2rem, 9vw, 3.1rem); font-weight: 700; color: var(--gold); }
+      .midnight-sub { font-size: 0.94rem; color: var(--rose-soft); }
+
+      .finale-card.is-midnight .countdown-label,
+      .finale-card.is-midnight .countdown-grid { display: none; }
+      .finale-card.is-midnight .midnight-view { display: flex; }
+
+      .finale-note {
+        font-size: 0.88rem;
+        color: var(--ivory);
+        text-shadow: 0 1px 10px rgba(7, 10, 29, 0.55);
+        margin-top: 10px;
+        max-width: 38ch;
+      }
+
+      /* =================================================================
+         REDUCED MOTION
+         ================================================================= */
+      @media (prefers-reduced-motion: reduce) {
+        .stars, .gift-box, .gift-halo, .star-core, .caret { animation: none !important; }
+        .sky-bg, .sun-glow, .scene, .progress-fill, .polaroid-card, .heart-line, .heart-aura, .gift-lid, .envelope-flap, .wheel-rotator {
+          transition-duration: 0.01ms !important;
+        }
+        .light-burst.is-firing, .letter-sheet.is-visible { animation: none !important; }
+        .released-lantern.is-flying { animation: none !important; opacity: 0.85; transform: translate3d(0, -140px, 0) scale(0.75); }
+      }
+    </style>
+  </head>
+  <body data-scene="0">
+    <!-- Progressive Midnight -> Golden Sunrise Sky -->
+    <div class="sky-stack" aria-hidden="true">
+      <div class="sky-bg sky-0 is-on"></div>
+      <div class="sky-bg sky-1"></div>
+      <div class="sky-bg sky-2"></div>
+      <div class="sky-bg sky-3"></div>
+      <div class="sky-bg sky-4"></div>
+      <div class="sky-bg sky-5"></div>
+      <div class="sun-glow"></div>
+      <div class="stars"></div>
+    </div>
+
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="light-burst" id="light-burst" aria-hidden="true"></div>
+    <div class="music-toast" id="music-toast" role="status" aria-live="polite"></div>
+
+    <audio id="bg-music" loop preload="none"></audio>
+
+    <div class="app">
+      <header class="topbar">
+        <button type="button" class="icon-btn is-hidden" id="btn-back" aria-label="Go back">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Back</span>
+        </button>
+
+        <div class="progress-center">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="step-counter" id="step-counter">1 / 10</span>
+        </div>
+
+        <button type="button" class="icon-btn music-btn" id="btn-music" aria-pressed="false" aria-label="Toggle music">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span id="music-label">Off</span>
+        </button>
+      </header>
+
+      <main class="stage">
+        <!-- 1. GIFT BOX -->
+        <section class="scene is-active is-visible" data-scene-idx="0" aria-labelledby="gift-title">
+          <h1 class="scene-title" id="gift-title"></h1>
+          <p class="gift-from" id="gift-from"></p>
+          <div class="gift-stage">
+            <div class="gift-halo" aria-hidden="true"></div>
+            <button type="button" class="gift-btn" id="btn-gift" aria-label="Open gift box">
+              <div class="gift-box" aria-hidden="true">
+                <div class="gift-lid"><div class="gift-bow"></div></div>
+                <div class="gift-base"></div>
+              </div>
+            </button>
+          </div>
+          <p class="gift-hint" id="gift-hint"></p>
+        </section>
+
+        <!-- 2. FIREWORKS TEXT -->
+        <section class="scene scene-sky-text" data-scene-idx="1" aria-label="Fireworks message">
+          <p class="sky-text-caption" id="fireworks-caption"></p>
+          <div class="sky-text-fallback">
+            <h2 class="sky-text-main" id="fireworks-fallback-text"></h2>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-replay-fw">Replay</button>
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 3. DOSTI KE TAARE -->
+        <section class="scene" data-scene-idx="2" aria-labelledby="stars-title">
+          <h2 class="scene-title" id="stars-title"></h2>
+          <p class="scene-sub" id="stars-sub"></p>
+          <div class="constellation-box" id="constellation-box">
+            <svg class="constellation-svg" viewBox="0 0 100 88" aria-hidden="true">
+              <defs>
+                <linearGradient id="heartStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5cc7d" />
+                  <stop offset="50%" stop-color="#f9b4d0" />
+                  <stop offset="100%" stop-color="#e11d74" />
+                </linearGradient>
+              </defs>
+              <path class="heart-aura" id="heart-aura" d="M50 78 L16 40 C10 20 34 8 50 28 C66 8 90 20 84 40 Z" />
+              <path class="heart-line" id="heart-line" d="M50 78 L16 40 L26 16 L50 30 L74 16 L84 40 Z" />
+            </svg>
+          </div>
+          <div class="info-card" aria-live="polite">
+            <span class="info-kicker" id="reason-count"></span>
+            <p class="info-text" id="reason-text"></p>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-stars-all">Light all stars</button>
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 4. MINI-GAME: 2027 STAR CATCHER -->
+        <section class="scene" data-scene-idx="3" aria-labelledby="game-title">
+          <h2 class="scene-title" id="game-title"></h2>
+          <p class="scene-sub" id="game-sub"></p>
+          <div class="game-hud">
+            <span>Score: <strong id="game-score">0</strong></span>
+            <span>Time: <strong id="game-time">15s</strong></span>
+          </div>
+          <div class="game-arena" id="game-arena">
+            <div class="game-overlay" id="game-overlay">
+              <p class="game-rank" id="game-rank"></p>
+              <p class="game-msg" id="game-msg"></p>
+              <button type="button" class="btn-primary" id="btn-game-start">Start game</button>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 5. SPIN THE 2027 LUCK WHEEL -->
+        <section class="scene" data-scene-idx="4" aria-labelledby="wheel-title">
+          <h2 class="scene-title" id="wheel-title"></h2>
+          <p class="scene-sub" id="wheel-sub"></p>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <div class="wheel-rotator" id="wheel-rotator">
+              <svg id="wheel-svg" viewBox="0 0 260 260" width="100%" height="100%" aria-hidden="true"></svg>
+            </div>
+            <div class="wheel-hub" aria-hidden="true">2027</div>
+          </div>
+          <div class="info-card" aria-live="polite">
+            <span class="info-kicker" id="wheel-result-title"></span>
+            <p class="info-text" id="wheel-result-note"></p>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-spin">Spin wheel</button>
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 6. FUNNY POLL (DODGING NO BUTTON) -->
+        <section class="scene" data-scene-idx="5" aria-labelledby="poll-title">
+          <h2 class="scene-title" id="poll-title"></h2>
+          <p class="scene-sub" id="poll-sub"></p>
+          <div class="poll-card" id="poll-card">
+            <p class="poll-question" id="poll-question"></p>
+            <p class="poll-reply" id="poll-reply" aria-live="polite"></p>
+            <div class="poll-arena" id="poll-arena">
+              <button type="button" class="poll-yes" id="btn-poll-yes">Yes, obviously!</button>
+              <button type="button" class="poll-no" id="btn-poll-no">No</button>
+              <p class="poll-win-badge" id="poll-win-badge"></p>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-poll-reset">Reset</button>
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 7. YAADEIN (SWIPEABLE POLAROIDS) -->
+        <section class="scene" data-scene-idx="6" aria-labelledby="memories-title">
+          <h2 class="scene-title" id="memories-title"></h2>
+          <p class="scene-sub" id="memories-sub"></p>
+          <div class="polaroid-deck" id="polaroid-deck"></div>
+          <div class="deck-controls">
+            <button type="button" class="deck-arrow" id="btn-prev-photo" aria-label="Previous photo">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="deck-count" id="deck-count">1 / 3</span>
+            <button type="button" class="deck-arrow" id="btn-next-photo" aria-label="Next photo">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 8. 2027 KI WISHES (5 SKY LANTERNS) -->
+        <section class="scene" data-scene-idx="7" aria-labelledby="wishes-title">
+          <h2 class="scene-title" id="wishes-title"></h2>
+          <p class="scene-sub" id="wishes-sub"></p>
+          <div class="lantern-sky-area" id="lantern-sky-area">
+            <button type="button" class="active-lantern-btn" id="btn-release-lantern" aria-label="Release lantern">
+              <span class="lantern-lamp" aria-hidden="true"></span>
+              <span class="lantern-label" id="active-lantern-word"></span>
+            </button>
+          </div>
+          <div class="info-card" aria-live="polite">
+            <p class="wish-ribbon-name" id="wish-ribbon-name"></p>
+            <p class="info-text" id="wish-ribbon-note"></p>
+          </div>
+          <p class="wish-dots" id="wish-progress"></p>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-lantern-action">Release lantern</button>
+            <button type="button" class="btn-primary" data-next>Next</button>
+          </div>
+        </section>
+
+        <!-- 9. SEALED ENVELOPE -> TYPED LETTER -->
+        <section class="scene" data-scene-idx="8" aria-labelledby="letter-title">
+          <h2 class="scene-title" id="letter-title"></h2>
+          <p class="scene-sub" id="letter-sub"></p>
+          <div class="envelope-wrap" id="envelope-wrap">
+            <button type="button" class="envelope-btn" id="btn-envelope" aria-label="Open envelope">
+              <div class="envelope-body"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal" id="wax-seal">P</div>
+            </button>
+          </div>
+          <article class="letter-sheet" id="letter-sheet" aria-live="polite">
+            <p class="letter-text"><span id="letter-typed"></span><span class="caret" id="letter-caret"></span></p>
+            <p class="letter-sign" id="letter-sign"></p>
+          </article>
+          <div class="cta-row">
+            <button type="button" class="btn-ghost" id="btn-skip-type" style="display: none;">Show full letter</button>
+            <button type="button" class="btn-primary" data-next>Final surprise</button>
+          </div>
+        </section>
+
+        <!-- 10. GRAND FINALE -->
+        <section class="scene" data-scene-idx="9" aria-labelledby="finale-title">
+          <div class="finale-badge" id="finale-badge">
+            <img id="finale-badge-img" src="" alt="Happy New Year 2027" referrerpolicy="no-referrer" />
+          </div>
+          <h2 class="scene-title" id="finale-title"></h2>
+          <div class="finale-card" id="finale-card">
+            <p class="countdown-label" id="countdown-label"></p>
+            <div class="countdown-grid" role="timer" aria-live="off">
+              <div class="cd-cell"><span class="cd-val" id="cd-days">00</span><span class="cd-unit">Din</span></div>
+              <div class="cd-cell"><span class="cd-val" id="cd-hours">00</span><span class="cd-unit">Ghante</span></div>
+              <div class="cd-cell"><span class="cd-val" id="cd-minutes">00</span><span class="cd-unit">Min</span></div>
+              <div class="cd-cell"><span class="cd-val" id="cd-seconds">00</span><span class="cd-unit">Sec</span></div>
+            </div>
+            <div class="midnight-view" aria-live="polite">
+              <p class="midnight-title" id="midnight-title"></p>
+              <p class="midnight-sub" id="midnight-sub"></p>
+            </div>
+          </div>
+          <p class="finale-note" id="finale-note"></p>
+          <div class="cta-row">
+            <button type="button" class="btn-primary" id="btn-replay">Replay</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      /* =================================================================
+         CONFIG — SAARE NAAM, TEXT, GAMES, PHOTOS AUR MUSIC YAHAN EDIT KAREIN
+         ================================================================= */
+      const CONFIG = {
+        recipientName: "Preety",
+        senderName: "Anurag",
+        musicFile: "music.mp3",
+        targetDate: "2027-01-01T00:00:00",
+        pageTitle: "Happy New Year 2027, Preety — From Anurag",
+
+        // Scene 1: Gift box
+        gift: {
+          title: "Preety, ek surprise hai",
+          fromText: "Tumhare best friend Anurag ki taraf se",
+          hint: "Box par tap karke kholo — andar games aur masti bhi hai!"
+        },
+
+        // Scene 2: Fireworks text
+        fireworks: {
+          firstWord: "PREETY",
+          secondWord: "HAPPY NEW YEAR",
+          secondSub: "2027",
+          captionFirst: "Aasmaan mein sabse pehle tumhara naam...",
+          captionSecond: "Happy New Year 2027, Preety!"
+        },
+
+        // Scene 3: Dosti ke taare
+        stars: {
+          title: "Dosti ke taare",
+          subtitle: "5 chamakte taaron par tap karo aur dekho tum kyun special ho.",
+          idleText: "Pehle taare par tap karke shuru karo.",
+          completeText: "Dekha? Ye 5 taare milkar hamari dosti ka dil banate hain.",
+          reasons: [
+            "Tumhari hasi sabse bura din bhi thoda halka aur achha bana deti hai.",
+            "Tum bina judge kiye dil se sunti ho — aise dost bahut kam milte hain.",
+            "Chhoti-chhoti baaton par jo masti aur jokes bante hain, wo hamesha yaad rehte hain.",
+            "Mushkil waqt mein bhi tumhara saath aur bharosa sabse bada sahara hai.",
+            "Tum bilkul real ho, caring ho — aur isliye tum meri best friend ho."
+          ]
+        },
+
+        // Scene 4: Mini-Game (15s tap-to-catch)
+        game: {
+          title: "2027 Luck Game",
+          subtitle: "15 seconds mein jitne stars aur hearts pakad sako, pakdo!",
+          durationSec: 15,
+          startRank: "Taiyaar ho, Preety?",
+          startMsg: "Tap karke khushiyan aur luck collect karo — high score banao!",
+          targets: [
+            { icon: "⭐", pts: 1, tag: "+1" },
+            { icon: "💖", pts: 2, tag: "+2" },
+            { icon: "🎁", pts: 3, tag: "+3" },
+            { icon: "😴", pts: -1, tag: "Oops!" }
+          ],
+          results: [
+            { min: 20, title: "Best Friend Legend!", msg: "Arre wah Preety! Itni speed? 2027 mein lottery pakki hai!" },
+            { min: 10, title: "Super Star!", msg: "Mast khela! Aise hi 2027 mein saari khushiyan catch karna." },
+            { min: 0, title: "Sleepy Panda!", msg: "Koi baat nahi, ek baar aur khelo — coffee pi ke try karo!" }
+          ]
+        },
+
+        // Scene 5: Spin the 2027 Luck Wheel
+        wheel: {
+          title: "Kismat ka Wheel",
+          subtitle: "Spin karo aur dekho 2027 tumhare liye kya funny gift la raha hai!",
+          idleTitle: "Ready to spin?",
+          idleNote: "Dekhte hain pehla surprise kya nikalta hai...",
+          slices: [
+            { label: "Free Chai", color: "#c21863", note: "Anurag ki taraf se 1 guaranteed chai + gossip session!" },
+            { label: "Zero Drama", color: "#3d2466", note: "2027 mein faltu tension bilkul banned hai — confirmed!" },
+            { label: "Pizza Treat", color: "#d4882e", note: "Screenshot bhej do, cheese burst treat pakki samjho!" },
+            { label: "10/10 Luck", color: "#9c1b5c", note: "Jo sochogi wo double speed se poora hoga. Full blessings!" },
+            { label: "Extra Sleep", color: "#2b3975", note: "Har Sunday bina alarm ke 11 baje tak sone ka license!" },
+            { label: "Best Memes", color: "#b55d34", note: "Poora saal Anurag ke terrible jokes + best memes free!" }
+          ]
+        },
+
+        // Scene 6: Funny Poll (dodging No button)
+        poll: {
+          title: "Ek Zaroori Sawaal",
+          subtitle: "Soch samajh kar jawab dena...",
+          question: "Kya 2027 mein party Preety ki taraf se hai?",
+          idleReply: "Dil par haath rakh kar sach batana.",
+          winReply: "YES! Screenshot save kar liya — ab date aur menu bhej dena!",
+          winBadge: "Party Confirmed!",
+          dodges: [
+            "Arre galat button dab raha hai!",
+            "Pakad ke dikhao, Preety!",
+            "System error: 'No' allowed nahi hai!",
+            "Nice try, par party to banegi!",
+            "Thak gayi ho? 'Yes' daba do na!"
+          ]
+        },
+
+        // Scene 7: Yaadein (3 swipeable polaroids)
+        memories: {
+          title: "Yaadein",
+          subtitle: "Swipe karke dekho — 2027 mein aisi aur yaadein banani hain.",
+          photos: [
+            {
+              photo: "/assets/aistudio/image_b726be23.png", // Replace with "photo1.jpg"
+              caption: "Aasmaan mein 2027 ki chamak",
+              meta: "Nayi shuruat · Hamari dosti",
+              fit: "cover",
+              position: "25% 50%"
+            },
+            {
+              photo: "/assets/aistudio/image_85f9b466.png", // Replace with "photo2.jpg"
+              caption: "Bina wajah hasi aur full masti",
+              meta: "Hamesha aise hi khush rehna",
+              fit: "contain",
+              bg: "#ffffff",
+              pad: "8px"
+            },
+            {
+              photo: "/assets/aistudio/image_b726be23.png", // Replace with "photo3.jpg"
+              caption: "Chai, baatein aur naye adventures",
+              meta: "2027 mein milte hain",
+              fit: "cover",
+              position: "75% 50%"
+            }
+          ]
+        },
+
+        // Scene 8: 2027 ki wishes (5 sky lanterns)
+        wishes: {
+          title: "2027 ki wishes",
+          subtitle: "Ek-ek karke 5 lanterns aasmaan mein chhodo — har ek mein ek dua hai.",
+          idleName: "Pehla lantern taiyaar hai",
+          idleNote: "Lantern par tap karo ya button dabao.",
+          allDoneName: "Saari 5 duaein aasmaan mein pahunch gayi!",
+          allDoneNote: "Dua hai ki 2027 tumhara sabse pyaara saal bane.",
+          items: [
+            { name: "Khushi", note: "Har din dil se muskuraane ki ek nayi wajah mile." },
+            { name: "Sehat", note: "Tum hamesha fit, healthy aur full energy mein raho." },
+            { name: "Kamyabi", note: "Tumhari har mehnat 2027 mein chamak kar saamne aaye." },
+            { name: "Sukoon", note: "Har bhaag-daud ke beech tumhare dil ko hamesha sukoon mile." },
+            { name: "Sapne", note: "Chhote ya bade — tumhare har sapne ko nayi udaan mile." }
+          ]
+        },
+
+        // Scene 9: Sealed envelope & typed letter
+        letter: {
+          title: "Ek chhota sa khat",
+          subtitle: "Wax seal par tap karke lifafa kholo.",
+          sealInitial: "P",
+          body: "Preety, kuch log zindagi mein aate hain aur har din thoda aasaan bana dete hain. Mere liye wo tum ho. Har hasi, har baat aur har saath ke liye thank you. 2027 mein tumhe wo sab mile jiski tum haqdaar ho. Aur main hamesha ki tarah tumhare saath hoon.",
+          signature: "Tumhara best friend, Anurag"
+        },
+
+        // Scene 10: Grand Finale
+        finale: {
+          title: "Happy New Year 2027, Preety!",
+          badgeImage: "/assets/aistudio/image_85f9b466.png",
+          countdownLabel: "1 January 2027 mein baaki waqt",
+          midnightTitle: "Happy New Year 2027!",
+          midnightSubtitle: "Subah ki tarah roshan ho tumhara poora saal, Preety.",
+          note: "Screen par kahin bhi tap karo aur naye saal ki aatishbaazi dekho."
+        }
+      };
+
+      /* =================================================================
+         STATE
+         ================================================================= */
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scenes = Array.from(document.querySelectorAll(".scene"));
+      const skyBgs = Array.from(document.querySelectorAll(".sky-bg"));
+      const totalScenes = scenes.length;
+
+      let currentScene = 0;
+      let isMoving = false;
+      let giftOpened = false;
+      let fwTimers = [];
+      let litStars = new Set();
+      let gameRunning = false;
+      let gameScore = 0;
+      let gameTimeLeft = 15;
+      let gameSpawnTimer = null;
+      let gameClockTimer = null;
+      let wheelAngle = 0;
+      let wheelSpinning = false;
+      let dodgeCount = 0;
+      let activePhotoIdx = 0;
+      let releasedCount = 0;
+      let letterOpened = false;
+      let typeTimer = null;
+      let finaleInterval = null;
+      let midnightBurstDone = false;
+      let musicPlaying = false;
+
+      const STAR_POINTS = [
+        { x: 50, y: 78, num: "1" },
+        { x: 16, y: 40, num: "2" },
+        { x: 26, y: 16, num: "3" },
+        { x: 74, y: 16, num: "4" },
+        { x: 84, y: 40, num: "5" }
+      ];
+
+      /* =================================================================
+         INIT DOM
+         ================================================================= */
+      function initContent() {
+        document.title = CONFIG.pageTitle;
+        document.getElementById("gift-title").textContent = CONFIG.gift.title;
+        document.getElementById("gift-from").textContent = CONFIG.gift.fromText;
+        document.getElementById("gift-hint").textContent = CONFIG.gift.hint;
+
+        document.getElementById("fireworks-caption").textContent = CONFIG.fireworks.captionFirst;
+        document.getElementById("fireworks-fallback-text").textContent = `${CONFIG.fireworks.firstWord} · ${CONFIG.fireworks.secondSub}`;
+
+        // Stars
+        document.getElementById("stars-title").textContent = CONFIG.stars.title;
+        document.getElementById("stars-sub").textContent = CONFIG.stars.subtitle;
+        document.getElementById("reason-count").textContent = `0 / ${STAR_POINTS.length} taare`;
+        document.getElementById("reason-text").textContent = CONFIG.stars.idleText;
+        const box = document.getElementById("constellation-box");
+        STAR_POINTS.forEach((pt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "star-node";
+          btn.style.left = `${pt.x}%`;
+          btn.style.top = `${(pt.y / 88) * 100}%`;
+          btn.setAttribute("aria-label", `Star ${idx + 1}`);
+          btn.innerHTML = `<span class="star-core"></span><span class="star-tag">${pt.num}</span>`;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            lightStar(idx, btn);
+          });
+          box.appendChild(btn);
+        });
+
+        // Mini-game
+        document.getElementById("game-title").textContent = CONFIG.game.title;
+        document.getElementById("game-sub").textContent = CONFIG.game.subtitle;
+        document.getElementById("game-rank").textContent = CONFIG.game.startRank;
+        document.getElementById("game-msg").textContent = CONFIG.game.startMsg;
+
+        // Wheel
+        document.getElementById("wheel-title").textContent = CONFIG.wheel.title;
+        document.getElementById("wheel-sub").textContent = CONFIG.wheel.subtitle;
+        document.getElementById("wheel-result-title").textContent = CONFIG.wheel.idleTitle;
+        document.getElementById("wheel-result-note").textContent = CONFIG.wheel.idleNote;
+        buildWheelSVG();
+
+        // Funny poll
+        document.getElementById("poll-title").textContent = CONFIG.poll.title;
+        document.getElementById("poll-sub").textContent = CONFIG.poll.subtitle;
+        document.getElementById("poll-question").textContent = CONFIG.poll.question;
+        document.getElementById("poll-reply").textContent = CONFIG.poll.idleReply;
+        document.getElementById("poll-win-badge").textContent = CONFIG.poll.winBadge;
+
+        // Polaroids
+        document.getElementById("memories-title").textContent = CONFIG.memories.title;
+        document.getElementById("memories-sub").textContent = CONFIG.memories.subtitle;
+        buildPolaroidDeck();
+
+        // Lanterns
+        document.getElementById("wishes-title").textContent = CONFIG.wishes.title;
+        document.getElementById("wishes-sub").textContent = CONFIG.wishes.subtitle;
+        resetLanternUI();
+
+        // Letter
+        document.getElementById("letter-title").textContent = CONFIG.letter.title;
+        document.getElementById("letter-sub").textContent = CONFIG.letter.subtitle;
+        document.getElementById("wax-seal").textContent = CONFIG.letter.sealInitial;
+        document.getElementById("letter-sign").textContent = CONFIG.letter.signature;
+
+        // Finale
+        document.getElementById("finale-title").textContent = CONFIG.finale.title;
+        const badgeImg = document.getElementById("finale-badge-img");
+        badgeImg.src = CONFIG.finale.badgeImage;
+        badgeImg.addEventListener("error", () => {
+          document.getElementById("finale-badge").style.display = "none";
+        });
+        document.getElementById("countdown-label").textContent = CONFIG.finale.countdownLabel;
+        document.getElementById("midnight-title").textContent = CONFIG.finale.midnightTitle;
+        document.getElementById("midnight-sub").textContent = CONFIG.finale.midnightSubtitle;
+        document.getElementById("finale-note").textContent = CONFIG.finale.note;
+
+        document.getElementById("bg-music").src = CONFIG.musicFile;
+      }
+
+      /* =================================================================
+         CANVAS FX: BURSTS + TEXT-SHAPED FIREWORKS
+         ================================================================= */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let cw = 0, ch = 0, particles = [], textDots = [], rafId = null;
+      const MAX_PARTICLES = prefersReduced ? 45 : 190;
+      const COLORS = ["#f5cc7d", "#e11d74", "#f9b4d0", "#ffe9ad", "#ffffff"];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnBurst(x, y, count) {
+        const n = prefersReduced ? Math.min(count || 10, 10) : (count || 26);
+        const col = COLORS[Math.floor(Math.random() * COLORS.length)];
+        for (let i = 0; i < n; i++) {
+          if (particles.length >= MAX_PARTICLES) break;
+          const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.24;
+          const spd = (1.5 + Math.random() * 3.5) * (prefersReduced ? 0.45 : 1);
+          particles.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            g: 0.055, drag: 0.96, r: 1.6 + Math.random() * 1.8, a: 1,
+            d: prefersReduced ? 0.04 : 0.016 + Math.random() * 0.012,
+            c: i % 3 === 0 ? "#f5cc7d" : col
+          });
+        }
+        startLoop();
+      }
+
+      function sampleTextToDots(lines, fontSizePx, centerY) {
+        const off = document.createElement("canvas");
+        const ow = Math.min(cw - 24, 620);
+        const oh = Math.round(fontSizePx * (lines.length * 1.45 + 0.6));
+        off.width = Math.max(240, ow);
+        off.height = Math.max(100, oh);
+        const octx = off.getContext("2d");
+        octx.fillStyle = "#fff";
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.font = `700 ${fontSizePx}px "Caveat", "DM Sans", sans-serif`;
+        const startY = off.height / 2 - ((lines.length - 1) * fontSizePx * 1.05) / 2;
+        lines.forEach((line, i) => octx.fillText(line, off.width / 2, startY + i * fontSizePx * 1.05));
+
+        const img = octx.getImageData(0, 0, off.width, off.height).data;
+        const raw = [];
+        const step = off.width < 380 ? 5 : 6;
+        for (let y = 0; y < off.height; y += step) {
+          for (let x = 0; x < off.width; x += step) {
+            if (img[(y * off.width + x) * 4 + 3] > 140) {
+              raw.push({ tx: (cw - off.width) / 2 + x, ty: centerY - off.height / 2 + y });
+            }
+          }
+        }
+        const maxDots = 175;
+        const stride = raw.length > maxDots ? raw.length / maxDots : 1;
+        const chosen = [];
+        for (let i = 0; i < raw.length; i += stride) {
+          const p = raw[Math.floor(i)];
+          if (!p) continue;
+          chosen.push({
+            x: cw / 2 + (Math.random() - 0.5) * 60, y: ch * 0.78,
+            tx: p.tx, ty: p.ty, r: 1.7 + Math.random() * 1.2, a: 0,
+            phase: Math.random() * Math.PI * 2,
+            c: Math.random() < 0.34 ? "#f9b4d0" : Math.random() < 0.8 ? "#f5cc7d" : "#ffffff",
+            leaving: false
+          });
+        }
+        return chosen;
+      }
+
+      function disperseTextDots() {
+        textDots.forEach((d) => {
+          d.leaving = true;
+          d.vx = (Math.random() - 0.5) * 2.4;
+          d.vy = (Math.random() - 0.5) * 2.4 - 0.6;
+        });
+      }
+
+      function startLoop() {
+        if (rafId !== null || document.hidden) return;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, cw, ch);
+        for (let i = textDots.length - 1; i >= 0; i--) {
+          const d = textDots[i];
+          if (d.leaving) {
+            d.x += d.vx; d.y += d.vy; d.vy += 0.04; d.a -= 0.025;
+            if (d.a <= 0.02) { textDots.splice(i, 1); continue; }
+          } else {
+            d.x += (d.tx - d.x) * 0.095;
+            d.y += (d.ty - d.y) * 0.095;
+            d.phase += 0.12;
+            d.a = Math.min(1, d.a + 0.06);
+          }
+          ctx.globalAlpha = Math.max(0, d.leaving ? d.a : d.a * (0.72 + Math.sin(d.phase) * 0.28));
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag; p.vy = p.vy * p.drag + p.g;
+          p.x += p.vx; p.y += p.vy; p.a -= p.d;
+          if (p.a <= 0.02 || p.y > ch + 20) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.a;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if ((particles.length > 0 || textDots.length > 0) && !document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && (particles.length > 0 || textDots.length > 0)) startLoop();
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, .polaroid-card, .game-arena, .poll-card")) return;
+        spawnBurst(e.clientX, e.clientY, 22);
+      });
+
+      /* =================================================================
+         NAVIGATION & SKY
+         ================================================================= */
+      function updateChromeAndSky() {
+        document.body.dataset.scene = String(currentScene);
+        document.getElementById("btn-back").classList.toggle("is-hidden", currentScene === 0);
+        document.getElementById("step-counter").textContent = `${currentScene + 1} / ${totalScenes}`;
+        document.getElementById("progress-fill").style.transform = `scaleX(${(currentScene + 1) / totalScenes})`;
+        const skyIdx = Math.min(5, Math.round((currentScene / (totalScenes - 1)) * 5));
+        skyBgs.forEach((el, idx) => el.classList.toggle("is-on", idx === skyIdx));
+      }
+
+      function clearTimers() {
+        fwTimers.forEach((t) => clearTimeout(t));
+        fwTimers = [];
+        stopMiniGame();
+        if (finaleInterval) { clearInterval(finaleInterval); finaleInterval = null; }
+        if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+      }
+
+      function goToScene(nextIdx) {
+        if (isMoving || nextIdx === currentScene || nextIdx < 0 || nextIdx >= totalScenes) return;
+        isMoving = true;
+        clearTimers();
+        if (currentScene === 1) disperseTextDots();
+
+        const prevEl = scenes[currentScene];
+        const nextEl = scenes[nextIdx];
+
+        if (prefersReduced) {
+          prevEl.classList.remove("is-visible", "is-active");
+          currentScene = nextIdx;
+          updateChromeAndSky();
+          nextEl.classList.add("is-active", "is-visible");
+          onEnterScene(nextIdx);
+          isMoving = false;
+          return;
+        }
+
+        prevEl.classList.remove("is-visible");
+        setTimeout(() => {
+          prevEl.classList.remove("is-active");
+          currentScene = nextIdx;
+          updateChromeAndSky();
+          nextEl.classList.add("is-active");
+          void nextEl.offsetWidth;
+          nextEl.classList.add("is-visible");
+          onEnterScene(nextIdx);
+          setTimeout(() => { isMoving = false; }, 220);
+        }, 220);
+      }
+
+      function onEnterScene(idx) {
+        if (idx === 1) runFireworksSequence();
+        if (idx === 9) startFinale();
+      }
+
+      /* =================================================================
+         SCENE 1: GIFT BOX
+         ================================================================= */
+      function openGiftBox() {
+        if (giftOpened) return;
+        giftOpened = true;
+        document.getElementById("btn-gift").classList.add("is-opening");
+        spawnBurst(cw / 2, ch * 0.48, 38);
+        if (!prefersReduced) {
+          const flash = document.getElementById("light-burst");
+          flash.classList.remove("is-firing");
+          void flash.offsetWidth;
+          flash.classList.add("is-firing");
+        }
+        setTimeout(() => goToScene(1), prefersReduced ? 100 : 650);
+      }
+
+      /* =================================================================
+         SCENE 2: FIREWORKS TEXT
+         ================================================================= */
+      function runFireworksSequence() {
+        const sceneEl = scenes[1];
+        const cap = document.getElementById("fireworks-caption");
+        fwTimers.forEach((t) => clearTimeout(t));
+        fwTimers = [];
+
+        if (prefersReduced) {
+          sceneEl.classList.remove("is-canvas-mode");
+          cap.textContent = CONFIG.fireworks.captionSecond;
+          document.getElementById("fireworks-fallback-text").textContent = `${CONFIG.fireworks.firstWord} · Happy New Year 2027`;
+          return;
+        }
+
+        sceneEl.classList.add("is-canvas-mode");
+        cap.textContent = CONFIG.fireworks.captionFirst;
+        const size1 = Math.min(Math.max(cw * 0.22, 62), 112);
+        spawnBurst(cw * 0.28, ch * 0.34, 22);
+        spawnBurst(cw * 0.72, ch * 0.34, 22);
+        textDots = sampleTextToDots([CONFIG.fireworks.firstWord], size1, ch * 0.44);
+        startLoop();
+
+        fwTimers.push(setTimeout(() => {
+          disperseTextDots();
+          spawnBurst(cw * 0.5, ch * 0.32, 28);
+        }, 2500));
+
+        fwTimers.push(setTimeout(() => {
+          cap.textContent = CONFIG.fireworks.captionSecond;
+          const size2 = Math.min(Math.max(cw * 0.125, 44), 76);
+          textDots = sampleTextToDots([CONFIG.fireworks.secondWord, CONFIG.fireworks.secondSub], size2, ch * 0.44);
+          spawnBurst(cw * 0.2, ch * 0.25, 22);
+          spawnBurst(cw * 0.8, ch * 0.25, 22);
+          startLoop();
+        }, 3150));
+      }
+
+      /* =================================================================
+         SCENE 3: DOSTI KE TAARE
+         ================================================================= */
+      function lightStar(idx, btnEl) {
+        if (!litStars.has(idx)) {
+          litStars.add(idx);
+          btnEl.classList.add("is-lit");
+          const r = btnEl.getBoundingClientRect();
+          spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 16);
+        }
+        document.getElementById("reason-count").textContent = `${litStars.size} / ${STAR_POINTS.length} taare`;
+        document.getElementById("reason-text").textContent = CONFIG.stars.reasons[idx];
+        if (litStars.size === STAR_POINTS.length) {
+          document.getElementById("heart-line").classList.add("is-drawn");
+          document.getElementById("heart-aura").classList.add("is-shown");
+          document.getElementById("btn-stars-all").style.display = "none";
+          setTimeout(() => {
+            document.getElementById("reason-text").textContent = CONFIG.stars.completeText;
+            spawnBurst(cw / 2, ch * 0.38, 28);
+          }, 400);
+        }
+      }
+
+      function lightAllStars() {
+        document.querySelectorAll(".star-node").forEach((n, idx) => {
+          litStars.add(idx);
+          n.classList.add("is-lit");
+        });
+        document.getElementById("reason-count").textContent = `${STAR_POINTS.length} / ${STAR_POINTS.length} taare`;
+        document.getElementById("reason-text").textContent = CONFIG.stars.completeText;
+        document.getElementById("heart-line").classList.add("is-drawn");
+        document.getElementById("heart-aura").classList.add("is-shown");
+        document.getElementById("btn-stars-all").style.display = "none";
+        spawnBurst(cw / 2, ch * 0.38, 28);
+      }
+
+      /* =================================================================
+         SCENE 4: MINI-GAME (2027 LUCK CATCHER)
+         ================================================================= */
+      function startMiniGame() {
+        stopMiniGame();
+        const arena = document.getElementById("game-arena");
+        arena.querySelectorAll(".game-item, .game-pop").forEach((el) => el.remove());
+
+        gameRunning = true;
+        gameScore = 0;
+        gameTimeLeft = CONFIG.game.durationSec;
+        document.getElementById("game-score").textContent = "0";
+        document.getElementById("game-time").textContent = `${gameTimeLeft}s`;
+        document.getElementById("game-overlay").classList.add("is-hidden");
+
+        spawnGameItem();
+        gameSpawnTimer = setInterval(spawnGameItem, prefersReduced ? 780 : 540);
+        gameClockTimer = setInterval(() => {
+          gameTimeLeft -= 1;
+          document.getElementById("game-time").textContent = `${Math.max(0, gameTimeLeft)}s`;
+          if (gameTimeLeft <= 0) finishMiniGame();
+        }, 1000);
+      }
+
+      function spawnGameItem() {
+        if (!gameRunning) return;
+        const arena = document.getElementById("game-arena");
+        const pool = CONFIG.game.targets;
+        // Slight bias toward positive items so the game feels joyful
+        const pick = Math.random() < 0.8 ? pool[Math.floor(Math.random() * 3)] : pool[3];
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-item";
+        btn.textContent = pick.icon;
+        btn.style.left = `${8 + Math.random() * 76}%`;
+        btn.style.setProperty("--rise-dur", `${(prefersReduced ? 3.8 : 2.3 + Math.random() * 1.1).toFixed(2)}s`);
+        btn.style.setProperty("--sway", `${(Math.random() * 36 - 18).toFixed(0)}px`);
+
+        let caught = false;
+        btn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          if (caught || !gameRunning) return;
+          caught = true;
+          gameScore = Math.max(0, gameScore + pick.pts);
+          document.getElementById("game-score").textContent = String(gameScore);
+
+          const pop = document.createElement("span");
+          pop.className = "game-pop";
+          pop.textContent = pick.tag;
+          pop.style.left = btn.style.left;
+          pop.style.top = `${Math.max(24, btn.offsetTop)}px`;
+          if (pick.pts < 0) pop.style.color = "#f9b4d0";
+          arena.appendChild(pop);
+          setTimeout(() => pop.remove(), 650);
+
+          const rect = btn.getBoundingClientRect();
+          if (pick.pts > 0) spawnBurst(rect.left + 26, rect.top + 26, 8);
+          btn.remove();
+        });
+
+        btn.addEventListener("animationend", () => btn.remove());
+        arena.appendChild(btn);
+      }
+
+      function stopMiniGame() {
+        gameRunning = false;
+        if (gameSpawnTimer) { clearInterval(gameSpawnTimer); gameSpawnTimer = null; }
+        if (gameClockTimer) { clearInterval(gameClockTimer); gameClockTimer = null; }
+      }
+
+      function finishMiniGame() {
+        stopMiniGame();
+        const arena = document.getElementById("game-arena");
+        arena.querySelectorAll(".game-item").forEach((el) => el.remove());
+
+        const res = CONFIG.game.results.find((r) => gameScore >= r.min) || CONFIG.game.results[2];
+        document.getElementById("game-rank").textContent = `${res.title} (${gameScore})`;
+        document.getElementById("game-msg").textContent = res.msg;
+        document.getElementById("btn-game-start").textContent = "Play again";
+        document.getElementById("game-overlay").classList.remove("is-hidden");
+        spawnBurst(cw / 2, ch * 0.42, 26);
+      }
+
+      /* =================================================================
+         SCENE 5: SPIN THE 2027 LUCK WHEEL
+         ================================================================= */
+      function buildWheelSVG() {
+        const svg = document.getElementById("wheel-svg");
+        const slices = CONFIG.wheel.slices;
+        const count = slices.length;
+        const cx = 130, cy = 130, r = 128;
+        const angleStep = 360 / count;
+        let html = "";
+
+        slices.forEach((s, i) => {
+          const a1 = ((i * angleStep - 90) * Math.PI) / 180;
+          const a2 = (((i + 1) * angleStep - 90) * Math.PI) / 180;
+          const x1 = cx + r * Math.cos(a1);
+          const y1 = cy + r * Math.sin(a1);
+          const x2 = cx + r * Math.cos(a2);
+          const y2 = cy + r * Math.sin(a2);
+          const mid = i * angleStep + angleStep / 2;
+
+          html += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${s.color}" stroke="rgba(245,204,125,0.45)" stroke-width="1.5"/>`;
+          html += `<text x="${cx}" y="38" fill="#fff8ea" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(${mid} ${cx} ${cy})">${escapeHtml(s.label)}</text>`;
+        });
+
+        svg.innerHTML = html;
+      }
+
+      function spinWheel() {
+        if (wheelSpinning) return;
+        wheelSpinning = true;
+        const slices = CONFIG.wheel.slices;
+        const count = slices.length;
+        const sliceDeg = 360 / count;
+        const targetIdx = Math.floor(Math.random() * count);
+
+        // Align chosen slice center directly under the top pointer (0 deg)
+        const targetMod = 360 - (targetIdx * sliceDeg + sliceDeg / 2);
+        const currentMod = wheelAngle % 360;
+        const delta = ((targetMod - currentMod + 360) % 360) + 360 * (prefersReduced ? 1 : 5);
+        wheelAngle += delta;
+
+        const rot = document.getElementById("wheel-rotator");
+        rot.style.transform = `rotate(${wheelAngle}deg)`;
+        document.getElementById("wheel-result-title").textContent = "Spinning...";
+        document.getElementById("wheel-result-note").textContent = "Dekhte hain kya nikalta hai!";
+
+        setTimeout(() => {
+          wheelSpinning = false;
+          const won = slices[targetIdx];
+          document.getElementById("wheel-result-title").textContent = `You got: ${won.label}!`;
+          document.getElementById("wheel-result-note").textContent = won.note;
+          spawnBurst(cw / 2, ch * 0.36, 22);
+        }, prefersReduced ? 120 : 3850);
+      }
+
+      /* =================================================================
+         SCENE 6: FUNNY POLL (DODGING NO)
+         ================================================================= */
+      function dodgeNoButton() {
+        const arena = document.getElementById("poll-arena");
+        const btn = document.getElementById("btn-poll-no");
+        const maxX = Math.max(76, arena.clientWidth - 64);
+        const maxY = Math.max(38, arena.clientHeight - 30);
+        const rx = 56 + Math.random() * (maxX - 56);
+        const ry = 26 + Math.random() * (maxY - 26);
+        btn.style.left = `${rx}px`;
+        btn.style.top = `${ry}px`;
+
+        const msg = CONFIG.poll.dodges[dodgeCount % CONFIG.poll.dodges.length];
+        document.getElementById("poll-reply").textContent = msg;
+        dodgeCount += 1;
+      }
+
+      function winPoll() {
+        document.getElementById("poll-card").classList.add("is-won");
+        document.getElementById("poll-reply").textContent = CONFIG.poll.winReply;
+        spawnBurst(cw * 0.32, ch * 0.42, 24);
+        setTimeout(() => spawnBurst(cw * 0.68, ch * 0.42, 24), 160);
+      }
+
+      function resetPoll() {
+        dodgeCount = 0;
+        document.getElementById("poll-card").classList.remove("is-won");
+        document.getElementById("poll-reply").textContent = CONFIG.poll.idleReply;
+        const noBtn = document.getElementById("btn-poll-no");
+        noBtn.style.left = "74%";
+        noBtn.style.top = "50%";
+      }
+
+      /* =================================================================
+         SCENE 7: POLAROID DECK
+         ================================================================= */
+      function buildPolaroidDeck() {
+        const deck = document.getElementById("polaroid-deck");
+        deck.innerHTML = "";
+        CONFIG.memories.photos.forEach((item, idx) => {
+          const card = document.createElement("figure");
+          card.className = "polaroid-card";
+          const frame = document.createElement("div");
+          frame.className = "polaroid-frame";
+          if (item.bg) frame.style.background = item.bg;
+
+          const fallback = document.createElement("div");
+          fallback.className = "polaroid-fallback";
+          fallback.textContent = item.photo;
+
+          const img = document.createElement("img");
+          img.src = item.photo;
+          img.alt = item.caption;
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          if (item.fit) img.style.objectFit = item.fit;
+          if (item.position) img.style.objectPosition = item.position;
+          if (item.pad) img.style.padding = item.pad;
+          img.addEventListener("error", () => { img.style.display = "none"; });
+
+          frame.appendChild(fallback);
+          frame.appendChild(img);
+          const cap = document.createElement("figcaption");
+          cap.innerHTML = `<p class="polaroid-caption">${escapeHtml(item.caption)}</p><p class="polaroid-meta">${escapeHtml(item.meta)}</p>`;
+          card.appendChild(frame);
+          card.appendChild(cap);
+
+          let startX = 0, dx = 0, dragging = false;
+          card.addEventListener("pointerdown", (e) => {
+            if (idx !== activePhotoIdx) return;
+            dragging = true; startX = e.clientX; dx = 0;
+            card.classList.add("is-dragging");
+            card.setPointerCapture(e.pointerId);
+          });
+          card.addEventListener("pointermove", (e) => {
+            if (!dragging) return;
+            dx = e.clientX - startX;
+            card.style.transform = `translate3d(${dx}px, ${Math.abs(dx) * 0.05}px, 0) rotate(${dx * 0.05}deg)`;
+          });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false; card.classList.remove("is-dragging");
+            if (dx < -60) stepPhoto(1);
+            else if (dx > 60) stepPhoto(-1);
+            else layoutDeck();
+          };
+          card.addEventListener("pointerup", endDrag);
+          card.addEventListener("pointercancel", endDrag);
+          deck.appendChild(card);
+        });
+        layoutDeck();
+      }
+
+      function stepPhoto(delta) {
+        const total = CONFIG.memories.photos.length;
+        activePhotoIdx = (activePhotoIdx + delta + total) % total;
+        layoutDeck();
+      }
+
+      function layoutDeck() {
+        const total = CONFIG.memories.photos.length;
+        document.querySelectorAll(".polaroid-card").forEach((card, idx) => {
+          const offset = (idx - activePhotoIdx + total) % total;
+          if (offset === 0) { card.style.zIndex = "3"; card.style.opacity = "1"; card.style.transform = "translate3d(0,0,0) rotate(-1deg) scale(1)"; }
+          else if (offset === 1) { card.style.zIndex = "2"; card.style.opacity = "0.86"; card.style.transform = "translate3d(16px,10px,0) rotate(4deg) scale(0.94)"; }
+          else { card.style.zIndex = "1"; card.style.opacity = "0.72"; card.style.transform = "translate3d(-16px,14px,0) rotate(-4.5deg) scale(0.9)"; }
+        });
+        document.getElementById("deck-count").textContent = `${activePhotoIdx + 1} / ${total}`;
+      }
+
+      /* =================================================================
+         SCENE 8: SKY LANTERNS
+         ================================================================= */
+      function resetLanternUI() {
+        releasedCount = 0;
+        document.getElementById("lantern-sky-area").querySelectorAll(".released-lantern").forEach((el) => el.remove());
+        document.getElementById("btn-release-lantern").classList.remove("is-done");
+        document.getElementById("active-lantern-word").textContent = CONFIG.wishes.items[0].name;
+        document.getElementById("wish-ribbon-name").textContent = CONFIG.wishes.idleName;
+        document.getElementById("wish-ribbon-note").textContent = CONFIG.wishes.idleNote;
+        document.getElementById("wish-progress").textContent = `0 / ${CONFIG.wishes.items.length} lanterns ude`;
+        document.getElementById("btn-lantern-action").style.display = "inline-flex";
+      }
+
+      function releaseNextLantern() {
+        const items = CONFIG.wishes.items;
+        if (releasedCount >= items.length) return;
+        const wish = items[releasedCount];
+        const area = document.getElementById("lantern-sky-area");
+        const flyer = document.createElement("div");
+        flyer.className = "released-lantern is-flying";
+        const xSlots = [16, 68, 36, 56, 26];
+        flyer.style.left = `${xSlots[releasedCount % xSlots.length]}%`;
+        flyer.style.setProperty("--drift", `${(releasedCount % 2 === 0 ? 1 : -1) * 18}px`);
+        flyer.innerHTML = `<span class="lantern-lamp" aria-hidden="true"></span><span class="lantern-label">${escapeHtml(wish.name)}</span>`;
+        area.appendChild(flyer);
+
+        document.getElementById("wish-ribbon-name").textContent = wish.name;
+        document.getElementById("wish-ribbon-note").textContent = wish.note;
+        releasedCount += 1;
+        document.getElementById("wish-progress").textContent = `${releasedCount} / ${items.length} lanterns ude`;
+
+        const rect = document.getElementById("btn-release-lantern").getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + 30, 14);
+
+        if (releasedCount < items.length) {
+          document.getElementById("active-lantern-word").textContent = items[releasedCount].name;
+        } else {
+          document.getElementById("btn-release-lantern").classList.add("is-done");
+          document.getElementById("btn-lantern-action").style.display = "none";
+          setTimeout(() => {
+            document.getElementById("wish-ribbon-name").textContent = CONFIG.wishes.allDoneName;
+            document.getElementById("wish-ribbon-note").textContent = CONFIG.wishes.allDoneNote;
+          }, 500);
+        }
+      }
+
+      /* =================================================================
+         SCENE 9: ENVELOPE & TYPED LETTER
+         ================================================================= */
+      function openEnvelope() {
+        if (letterOpened) return;
+        letterOpened = true;
+        const env = document.getElementById("envelope-wrap");
+        const sheet = document.getElementById("letter-sheet");
+        env.querySelector(".envelope-flap").style.transform = "rotateX(175deg)";
+        env.querySelector(".wax-seal").style.opacity = "0";
+        document.getElementById("letter-sub").style.display = "none";
+
+        setTimeout(() => {
+          env.classList.add("is-opened");
+          sheet.classList.add("is-visible");
+          spawnBurst(cw / 2, ch * 0.35, 18);
+          if (prefersReduced) { finishTypingLetter(); return; }
+          document.getElementById("btn-skip-type").style.display = "inline-flex";
+          const typedEl = document.getElementById("letter-typed");
+          const full = CONFIG.letter.body;
+          let i = 0;
+          typedEl.textContent = "";
+          typeTimer = setInterval(() => {
+            i += 1;
+            typedEl.textContent = full.slice(0, i);
+            if (i >= full.length) finishTypingLetter();
+          }, 26);
+        }, prefersReduced ? 60 : 460);
+      }
+
+      function finishTypingLetter() {
+        if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+        document.getElementById("letter-typed").textContent = CONFIG.letter.body;
+        document.getElementById("letter-caret").classList.add("is-hidden");
+        document.getElementById("letter-sign").classList.add("is-shown");
+        document.getElementById("btn-skip-type").style.display = "none";
+      }
+
+      /* =================================================================
+         SCENE 10: GRAND FINALE & COUNTDOWN
+         ================================================================= */
+      function startFinale() {
+        updateCountdown();
+        spawnBurst(cw * 0.25, ch * 0.24, 28);
+        setTimeout(() => spawnBurst(cw * 0.75, ch * 0.22, 28), 260);
+        if (!prefersReduced && !finaleInterval) {
+          finaleInterval = setInterval(() => {
+            if (document.hidden || currentScene !== 9) return;
+            spawnBurst(cw * (0.16 + Math.random() * 0.68), ch * (0.14 + Math.random() * 0.32), 24);
+          }, 1500);
+        }
+      }
+
+      function updateCountdown() {
+        const target = new Date(CONFIG.targetDate).getTime();
+        const diff = target - Date.now();
+        const card = document.getElementById("finale-card");
+        if (diff <= 0 || Number.isNaN(target)) {
+          card.classList.add("is-midnight");
+          if (!midnightBurstDone && currentScene === 9) {
+            midnightBurstDone = true;
+            spawnBurst(cw * 0.5, ch * 0.28, 36);
+          }
+          return;
+        }
+        card.classList.remove("is-midnight");
+        const s = Math.floor(diff / 1000);
+        document.getElementById("cd-days").textContent = String(Math.floor(s / 86400)).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("cd-minutes").textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cd-seconds").textContent = String(s % 60).padStart(2, "0");
+      }
+
+      /* =================================================================
+         MUSIC & REPLAY
+         ================================================================= */
+      function showMusicToast(msg) {
+        const t = document.getElementById("music-toast");
+        t.textContent = msg;
+        t.classList.add("is-shown");
+        setTimeout(() => t.classList.remove("is-shown"), 2600);
+      }
+
+      function toggleMusic() {
+        const audio = document.getElementById("bg-music");
+        const btn = document.getElementById("btn-music");
+        const label = document.getElementById("music-label");
+        if (!musicPlaying) {
+          audio.play().then(() => {
+            musicPlaying = true;
+            btn.classList.add("is-playing");
+            btn.setAttribute("aria-pressed", "true");
+            label.textContent = "On";
+          }).catch(() => showMusicToast(`${CONFIG.musicFile} nahi mili — folder mein add karein`));
+        } else {
+          audio.pause();
+          musicPlaying = false;
+          btn.classList.remove("is-playing");
+          btn.setAttribute("aria-pressed", "false");
+          label.textContent = "Off";
+        }
+      }
+
+      function replayAll() {
+        clearTimers();
+        giftOpened = false;
+        document.getElementById("btn-gift").classList.remove("is-opening");
+
+        litStars.clear();
+        document.querySelectorAll(".star-node").forEach((n) => n.classList.remove("is-lit"));
+        document.getElementById("heart-line").classList.remove("is-drawn");
+        document.getElementById("heart-aura").classList.remove("is-shown");
+        document.getElementById("reason-count").textContent = `0 / ${STAR_POINTS.length} taare`;
+        document.getElementById("reason-text").textContent = CONFIG.stars.idleText;
+        document.getElementById("btn-stars-all").style.display = "inline-flex";
+
+        document.getElementById("game-score").textContent = "0";
+        document.getElementById("game-time").textContent = `${CONFIG.game.durationSec}s`;
+        document.getElementById("game-rank").textContent = CONFIG.game.startRank;
+        document.getElementById("game-msg").textContent = CONFIG.game.startMsg;
+        document.getElementById("btn-game-start").textContent = "Start game";
+        document.getElementById("game-overlay").classList.remove("is-hidden");
+
+        document.getElementById("wheel-result-title").textContent = CONFIG.wheel.idleTitle;
+        document.getElementById("wheel-result-note").textContent = CONFIG.wheel.idleNote;
+
+        resetPoll();
+        activePhotoIdx = 0;
+        layoutDeck();
+        resetLanternUI();
+
+        letterOpened = false;
+        const env = document.getElementById("envelope-wrap");
+        env.classList.remove("is-opened");
+        env.querySelector(".envelope-flap").style.transform = "";
+        env.querySelector(".wax-seal").style.opacity = "";
+        document.getElementById("letter-sheet").classList.remove("is-visible");
+        document.getElementById("letter-sub").style.display = "";
+        document.getElementById("letter-typed").textContent = "";
+        document.getElementById("letter-caret").classList.remove("is-hidden");
+        document.getElementById("letter-sign").classList.remove("is-shown");
+        document.getElementById("btn-skip-type").style.display = "none";
+
+        goToScene(0);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* =================================================================
+         EVENT WIRING & BOOT
+         ================================================================= */
+      document.getElementById("btn-gift").addEventListener("click", openGiftBox);
+      document.getElementById("btn-back").addEventListener("click", () => goToScene(currentScene - 1));
+      document.getElementById("btn-music").addEventListener("click", toggleMusic);
+      document.getElementById("btn-replay-fw").addEventListener("click", runFireworksSequence);
+      document.getElementById("btn-stars-all").addEventListener("click", lightAllStars);
+      document.getElementById("btn-game-start").addEventListener("click", startMiniGame);
+      document.getElementById("btn-spin").addEventListener("click", spinWheel);
+      document.getElementById("btn-poll-yes").addEventListener("click", winPoll);
+      document.getElementById("btn-poll-no").addEventListener("pointerdown", (e) => { e.preventDefault(); dodgeNoButton(); });
+      document.getElementById("btn-poll-no").addEventListener("click", (e) => { e.preventDefault(); dodgeNoButton(); });
+      document.getElementById("btn-poll-reset").addEventListener("click", resetPoll);
+      document.getElementById("btn-prev-photo").addEventListener("click", () => stepPhoto(-1));
+      document.getElementById("btn-next-photo").addEventListener("click", () => stepPhoto(1));
+      document.getElementById("btn-release-lantern").addEventListener("click", releaseNextLantern);
+      document.getElementById("btn-lantern-action").addEventListener("click", releaseNextLantern);
+      document.getElementById("btn-envelope").addEventListener("click", openEnvelope);
+      document.getElementById("btn-skip-type").addEventListener("click", finishTypingLetter);
+      document.getElementById("btn-replay").addEventListener("click", replayAll);
+      document.querySelectorAll("[data-next]").forEach((btn) => btn.addEventListener("click", () => goToScene(currentScene + 1)));
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+      initContent();
+      updateChromeAndSky();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>
